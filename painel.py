@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""painel.py: monta os dados da Pauta, o painel de agendamento e cuida dos segredos do Worker, direto do seu Terminal.
+"""painel.py: monta os dados da Pauta Aí, o painel de agendamento e cuida dos segredos do Worker, direto do seu Terminal.
 
   python3 painel.py dados                     monta worker/public/dados.json e worker/public/m/ a partir de painel.json e conteudo/
   python3 painel.py deploy                    roda "dados" e publica o Worker (npx wrangler deploy)
@@ -30,7 +30,7 @@ WORKER = RAIZ / 'worker'
 CONTEUDO = RAIZ / 'conteudo'
 REDES = ('tiktok', 'reels', 'shorts', 'youtube')
 PARTE = 20 * 1024 * 1024          # arquivo estatico do Workers tem teto de 25 MiB: video maior vai em partes de 20 MiB, que o Worker junta
-UA = 'pauta/1.0'
+UA = 'pauta-ai/1.0'
 
 
 def config():

@@ -1,7 +1,7 @@
 {
-  "name": "pauta",
+  "name": "pauta-ai",
   "version": "1.0.0",
-  "description": "Pauta: painel de agendamento e aprovacao de posts em Cloudflare Workers",
+  "description": "Pauta Aí: painel de agendamento e aprovacao de posts em Cloudflare Workers",
   "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "private": true,

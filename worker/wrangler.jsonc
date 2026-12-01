@@ -1,6 +1,6 @@
 {
-  // Pauta: painel de agendamento. Tudo passa pelo Worker antes (login), inclusive videos e capas.
-  "name": "pauta",
+  // Pauta Aí: painel de agendamento. Tudo passa pelo Worker antes (login), inclusive videos e capas.
+  "name": "pauta-ai",
   "main": "src/index.js",
   "compatibility_date": "2026-11-11",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" },
@@ -12,8 +12,8 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Fila"] }],
   "triggers": { "crons": ["0 * * * *"] },   // o robo confere de hora em hora (a cada 5 minutos gasta a cota gratis do KV)
   "vars": {
-    "SITE": "https://pauta.<sua-conta>.workers.dev",        // endereco do painel (dominio proprio ou workers.dev)
-    "SITE_VIDEO": "https://pauta.<sua-conta>.workers.dev",  // de onde as redes baixam o video assinado (/pub/)
+    "SITE": "https://pauta-ai.<sua-conta>.workers.dev",        // endereco do painel (dominio proprio ou workers.dev)
+    "SITE_VIDEO": "https://pauta-ai.<sua-conta>.workers.dev",  // de onde as redes baixam o video assinado (/pub/)
     "FUSO": "-03:00",     // fuso fixo do painel, sem horario de verao
     "IDIOMA": "pt-BR"     // idioma informado ao YouTube
   },
