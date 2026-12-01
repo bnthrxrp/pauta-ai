@@ -1,0 +1,9 @@
+{
+  "titulo": "Video longo de exemplo",
+  "data": "2026-12-20",
+  "hora": "12:00",
+  "longo": true,
+  "redes": ["youtube"],
+  "titulo_video": "Titulo que aparece no YouTube",
+  "legenda": "Descricao do video longo."
+}

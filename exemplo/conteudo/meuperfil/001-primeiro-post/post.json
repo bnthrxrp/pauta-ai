@@ -1,0 +1,9 @@
+{
+  "titulo": "Primeiro post de exemplo",
+  "data": "2026-12-15",
+  "hora": "18:00",
+  "redes": ["tiktok", "reels", "shorts"],
+  "legenda": "Legenda que vai para as tres redes.",
+  "hashtags": "#exemplo #painel",
+  "fixado": "Comentario para fixar depois de publicar."
+}

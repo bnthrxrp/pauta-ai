@@ -1,0 +1,8 @@
+# Copie para .dev.vars para testar com "npm run dev" (o .dev.vars fica fora do git).
+# Em producao, estes valores vao como segredos do Worker: python3 painel.py acesso / segredos / app / buffer
+USUARIO=teste
+# gere com: python3 -c "import base64,hashlib,os;s=os.urandom(16);print('pbkdf2\$100000\$'+base64.b64encode(s).decode()+'\$'+base64.b64encode(hashlib.pbkdf2_hmac('sha256',b'sua-senha-aqui',s,100000)).decode())"
+SENHA_HASH=
+CHAVE_SESSAO=troque-por-um-texto-aleatorio-longo
+TOKEN_API=troque-por-outro-texto-aleatorio
+CHAVE_COFRE=troque-por-mais-um-texto-aleatorio

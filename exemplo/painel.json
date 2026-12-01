@@ -1,0 +1,11 @@
+{
+  "site": "https://painel-agendamento.sua-conta.workers.dev",
+  "perfis": [
+    {
+      "slug": "meuperfil",
+      "nome": "Meu Perfil",
+      "cor": "#e4572e",
+      "arroba": "@meuperfil"
+    }
+  ]
+}

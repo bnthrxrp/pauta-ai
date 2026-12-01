@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars
+/.painel-token
+/painel.json
+/estado.json
+/conteudo/
+worker/public/m/
+worker/public/dados.json
+__pycache__/
+.DS_Store

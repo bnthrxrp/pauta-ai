@@ -1,0 +1,2 @@
+Ponha em cada pasta de post: post.json, video.mp4 e capa.png (ou capa.jpg).
+Ponha perfil.jpg nesta pasta para a foto do perfil.
