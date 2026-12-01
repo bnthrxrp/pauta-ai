@@ -8,6 +8,8 @@
 // KV: "estado" { <id>: { aprovado, redes, links, erros, etapas, metricas, data, hora, obs } }, "contas" { "<slug>:<rede>": {...} }, "log" [ ... ], "robo".
 import { PROVEDOR, BUFFER, chaveBuffer, contaDaRede, tokenValido, cifra } from './redes.js';
 
+const ICONE = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='58' fill='%230F1115'/%3E%3Cpath fill='%23F4F0E8' fill-rule='evenodd' d='M121.22,59.78 121.15,49.28 120.08,45.01 118.74,42.53 116.02,39.53 111.08,36.85 106.77,36.20 94.17,36.20 89.95,36.85 86.29,38.58 84.10,40.36 82.20,42.68 80.47,46.34 79.82,50.64 79.88,203.12 80.95,207.39 83.97,211.92 87.51,214.54 91.49,215.94 106.77,216.20 110.91,215.60 116.02,212.87 118.74,209.87 120.08,207.39 121.22,201.76 121.23,152.71 180.93,118.14 184.84,113.98 186.82,108.63 186.98,105.59 186.10,101.39 184.13,97.78 181.08,94.76Z M143.30,102.49 144.93,104.09 145.56,106.22 145.10,108.39 143.66,110.08 111.79,128.46 108.72,128.66 106.24,126.84 105.48,124.32 105.48,88.43 106.01,86.34 107.51,84.70 109.60,83.97 111.87,84.37Z'/%3E%3Cpath fill='%234FD08C' fill-rule='evenodd' d='M112.23,84.56 110.10,83.95 107.93,84.45 106.27,85.92 105.51,88.01 105.51,124.79 106.84,127.57 109.65,128.83 112.23,128.24 143.32,110.30 144.91,108.75 145.56,106.62 145.12,104.45 143.69,102.75Z'/%3E%3C/svg%3E">`;
+
 const enc = new TextEncoder();
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const ub64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -45,7 +47,7 @@ const html = (s, status = 200, extra = {}) => new Response(s, { status, headers:
 const vai = (para, extra = {}) => new Response(null, { status: 303, headers: { Location: para, ...SEGURO, ...extra } });
 
 function paginaLogin(aviso = '') {
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Entrar</title>
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Entrar</title>${ICONE}
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#E3E7ED;color:#131A26;font:16px/1.4 system-ui,sans-serif}
 form{width:min(340px,calc(100vw - 48px));display:grid;gap:14px}h1{font-size:22px;margin:0 0 6px;font-weight:700}label{display:grid;gap:6px;font-size:14px}
 input{font:inherit;padding:12px 14px;border:1.5px solid #9AA5B4;border-radius:8px;background:#fff;color:inherit}input:focus-visible{outline:3px solid #1F5FD1;outline-offset:1px;border-color:#1F5FD1}
@@ -57,7 +59,7 @@ p{margin:0;font-size:14px;color:#A32020;min-height:1.4em}</style></head><body>
 
 function paginaEscolha(st, perfil, contas) {
   const e = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Escolher conta</title>
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Escolher conta</title>${ICONE}
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#E3E7ED;color:#131A26;font:16px/1.4 system-ui,sans-serif}
 form{width:min(420px,calc(100vw - 48px));display:grid;gap:12px}h1{font-size:22px;margin:0;font-weight:700}p{margin:0 0 6px;color:#56627A}
 button{font:inherit;font-weight:700;padding:14px;border:1.5px solid #131A26;border-radius:8px;background:#fff;color:#131A26;cursor:pointer;text-align:left}button:hover,button:focus-visible{background:#131A26;color:#fff}

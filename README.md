@@ -1,19 +1,96 @@
-# painel-agendamento
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/marca/lockup-escuro.svg">
+    <img src="docs/marca/lockup-claro.svg" alt="painel-agendamento" width="440">
+  </picture>
+</p>
 
-Painel web para aprovar e agendar vídeos curtos e longos em TikTok, Instagram Reels, YouTube Shorts e YouTube, rodando inteiro num Cloudflare Worker no plano grátis.
+<p align="center">
+  <b>Aprove no celular. O robô publica.</b><br>
+  Calendário, aprovação e publicação de vídeos curtos e longos para TikTok, Reels, Shorts e YouTube,<br>
+  num Cloudflare Worker que roda no plano grátis.
+</p>
 
-A ideia: você produz os vídeos no seu computador, um script monta o calendário e sobe tudo para o Worker, e no celular você só olha, aprova ou mexe no dia e na hora. Um robô no Worker confere de hora em hora e publica (ou deixa agendado) o que foi aprovado.
+<p align="center">
+  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white">
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white">
+  <img alt="Plano grátis" src="https://img.shields.io/badge/custo-plano%20gr%C3%A1tis-4FD08C">
+  <a href="LICENSE"><img alt="Licença PolyForm Noncommercial 1.0.0" src="https://img.shields.io/badge/licen%C3%A7a-PolyForm%20Noncommercial-AB90FF"></a>
+</p>
+
+<p align="center">
+  <img src="docs/capa.jpg" alt="O painel na semana, no computador e no celular" width="100%">
+</p>
+
+Você produz os vídeos no seu computador. Um script monta o calendário e sobe tudo para o Worker. No celular, você só olha, aprova ou muda o dia e a hora. Um robô no Worker confere de hora em hora e publica (ou deixa agendado) o que você aprovou.
+
+Sem servidor para manter, sem mensalidade de ferramenta de agendamento, e os seus vídeos e tokens ficam na sua conta do Cloudflare.
 
 *English summary at the end.*
 
+## A semana inteira numa tela
+
+<img src="docs/telas/semana.jpg" alt="Visão da semana com os posts de três perfis">
+
+Cada perfil tem a sua linha, cada post mostra capa, hora e situação. O topo diz quanto falta para o próximo post e o que o robô fez na última passada. Um clique em "Aprovar os 12 da semana" e pronto.
+
+O post anda por uma trilha que o painel mostra em cores:
+
+| | situação | o que quer dizer |
+|---|---|---|
+| 🟠 | **Esperando seu ok** | pronto, falta você aprovar |
+| 🔵 | **Na fila do robô** | aprovado, o robô publica na hora marcada |
+| 🟣 | **Agendado** | já está agendado na rede (YouTube, Buffer) |
+| 🟢 | **No ar** | publicado, com link para o post |
+
 ## O que o painel faz
 
-- **Calendário** por semana e por mês, com a capa, a legenda e o vídeo de cada post, por perfil.
+<table>
+<tr>
+<td width="50%"><img src="docs/telas/mes.jpg" alt="Calendário do mês"></td>
+<td width="50%"><img src="docs/telas/fila.jpg" alt="Fila do robô"></td>
+</tr>
+<tr>
+<td><b>Calendário</b> por semana e por mês, com a capa, a legenda e o vídeo de cada post, por perfil.</td>
+<td><b>Fila</b>: o que o robô vai publicar e quando, e o que ainda não tem data ou vídeo (o estoque).</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/telas/numeros.jpg" alt="Números das contas"></td>
+<td width="50%"><img src="docs/telas/perfil.jpg" alt="Página de um perfil"></td>
+</tr>
+<tr>
+<td><b>Números</b>: busca visualizações e afins das contas ligadas e guarda um histórico.</td>
+<td><b>Perfis</b>: cada perfil com os seus posts, redes e contas.</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/telas/contas.jpg" alt="Contas ligadas"></td>
+<td width="50%"><img src="docs/telas/atividade.jpg" alt="Registro de atividade"></td>
+</tr>
+<tr>
+<td><b>Contas</b>: liga cada perfil direto às APIs (Instagram pelo login unificado da Meta, YouTube, TikTok) ou por uma conta do Buffer, que cobre as três redes curtas.</td>
+<td><b>Atividade</b>: tudo o que você e o robô fizeram, com hora.</td>
+</tr>
+</table>
+
+E mais:
+
 - **Aprovação** de um post ou de vários de uma vez (selecionar vários, aprovar, tirar aprovação, adiantar ou adiar um dia), com desfazer e atalhos de teclado.
 - **Publicação** pelo robô de hora em hora, ou na hora com "publicar agora". No YouTube e no Buffer o post já fica agendado com antecedência.
-- **Contas**: liga cada perfil direto às APIs (Instagram pelo login unificado da Meta, YouTube, TikTok) ou por uma conta do Buffer, que cobre as três redes curtas.
-- **Números**: busca visualizações e afins das contas ligadas e guarda um histórico.
-- **Estoque**: mostra o que ainda não tem data ou não tem vídeo.
+
+## Feito para o celular
+
+<table>
+<tr>
+<td width="25%"><img src="docs/telas/cel-semana.jpg" alt="Semana no celular"></td>
+<td width="25%"><img src="docs/telas/cel-numeros.jpg" alt="Números no celular"></td>
+<td width="25%"><img src="docs/telas/cel-perfil.jpg" alt="Perfil no celular"></td>
+<td width="25%"><img src="docs/telas/cel-claro.jpg" alt="Tema claro no celular"></td>
+</tr>
+</table>
+
+O mesmo painel vira lista do dia no celular, com a barra de abas embaixo. Tem tema escuro e claro.
+
+<img src="docs/telas/claro-semana.jpg" alt="Visão da semana no tema claro">
 
 ## Como funciona
 
@@ -134,14 +211,26 @@ Trocar `CHAVE_COFRE` invalida os tokens das contas já ligadas. Trocar a senha e
 - TikTok e Instagram exigem revisão do app para publicar em contas que não sejam de teste. Até lá, o Buffer é o caminho mais curto.
 - Pensado para uma pessoa só: um login, sem papéis.
 
+## Marca
+
+<img src="docs/marca/icone.svg" alt="Ícone do painel-agendamento" width="72" align="left">
+
+O símbolo é um P cujo miolo é um botão de play: o painel que solta o vídeo. No ícone, o play fica no verde de "No ar". Os arquivos estão em [`docs/marca`](docs/marca): símbolo em uma cor, para fundo escuro e claro, ícone e as versões com o nome. O nome foi desenhado a partir da [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) (SIL Open Font License), convertida em contornos.
+
+<br clear="left">
+
 ## Licença
 
-MIT. Veja [LICENSE](LICENSE).
+[PolyForm Noncommercial 1.0.0](LICENSE). O código é aberto para ler, usar, modificar e compartilhar em uso pessoal, estudo, pesquisa, hobby e por organizações sem fins lucrativos. **Uso comercial não é permitido**, o que inclui vender o painel, oferecer como serviço pago ou usar dentro de uma empresa. Para uso comercial, fale com o autor.
+
+Por não permitir uso comercial, esta licença não é "open source" na definição da OSI. O termo certo é código-fonte disponível (source-available).
 
 ---
 
 ## English summary
 
-A self-hosted approval and scheduling panel for short and long videos (TikTok, Instagram Reels, YouTube Shorts, YouTube), running entirely on a Cloudflare Worker (free plan). A local Python script (`painel.py`) builds the calendar from a `conteudo/` folder and deploys it; on your phone you review, approve or reschedule; an hourly cron publishes or pre-schedules approved posts, directly through each platform's API or through Buffer.
+**Approve on your phone. The robot publishes.** A self-hosted approval and scheduling panel for short and long videos (TikTok, Instagram Reels, YouTube Shorts, YouTube), running entirely on a Cloudflare Worker (free plan). A local Python script (`painel.py`) builds the calendar from a `conteudo/` folder and deploys it; on your phone you review, approve or reschedule; an hourly cron publishes or pre-schedules approved posts, directly through each platform's API or through Buffer.
 
-Setup: create a KV namespace, fill in `worker/wrangler.jsonc`, copy `exemplo/` to the repo root, then run `python3 painel.py deploy`, `python3 painel.py segredos` and `python3 painel.py acesso`. Secrets are sent straight to `wrangler secret bulk` and never stored in the repo. The UI is in Brazilian Portuguese. MIT licensed.
+Setup: create a KV namespace, fill in `worker/wrangler.jsonc`, copy `exemplo/` to the repo root, then run `python3 painel.py deploy`, `python3 painel.py segredos` and `python3 painel.py acesso`. Secrets are sent straight to `wrangler secret bulk` and never stored in the repo. The UI is in Brazilian Portuguese.
+
+Licensed under [PolyForm Noncommercial 1.0.0](LICENSE): free for personal, research, hobby and nonprofit use; commercial use is not permitted. It is source-available, not OSI open source.

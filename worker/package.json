@@ -2,7 +2,7 @@
   "name": "painel-agendamento",
   "version": "1.0.0",
   "description": "Painel de agendamento e aprovacao de posts em Cloudflare Workers",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "private": true,
   "scripts": {
