@@ -123,7 +123,7 @@ seu computador                              Cloudflare
 ## Instalação
 
 ```bash
-git clone https://github.com/<voce>/painel-agendamento && cd painel-agendamento
+git clone https://github.com/<voce>/pauta-ai && cd pauta-ai
 cd worker && npm install && npx wrangler login
 npx wrangler kv namespace create KV     # cole o id em worker/wrangler.jsonc
 cd ..
