@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/marca/lockup-escuro.svg">
-    <img src="docs/marca/lockup-claro.svg" alt="painel-agendamento" width="440">
+    <img src="docs/marca/lockup-claro.svg" alt="Pauta" width="400">
   </picture>
 </p>
 
@@ -22,7 +22,7 @@
   <img src="docs/capa.jpg" alt="O painel na semana, no computador e no celular" width="100%">
 </p>
 
-Você produz os vídeos no seu computador. Um script monta o calendário e sobe tudo para o Worker. No celular, você só olha, aprova ou muda o dia e a hora. Um robô no Worker confere de hora em hora e publica (ou deixa agendado) o que você aprovou.
+A **Pauta** é um painel de agendamento para quem produz vídeo. Você produz os vídeos no seu computador. Um script monta o calendário e sobe tudo para o Worker. No celular, você só olha, aprova ou muda o dia e a hora. Um robô no Worker confere de hora em hora e publica (ou deixa agendado) o que você aprovou.
 
 Sem servidor para manter, sem mensalidade de ferramenta de agendamento, e os seus vídeos e tokens ficam na sua conta do Cloudflare.
 
@@ -213,9 +213,9 @@ Trocar `CHAVE_COFRE` invalida os tokens das contas já ligadas. Trocar a senha e
 
 ## Marca
 
-<img src="docs/marca/icone.svg" alt="Ícone do painel-agendamento" width="72" align="left">
+<img src="docs/marca/icone.svg" alt="Ícone da Pauta" width="72" align="left">
 
-O símbolo é um P cujo miolo é um botão de play: o painel que solta o vídeo. No ícone, o play fica no verde de "No ar". Os arquivos estão em [`docs/marca`](docs/marca): símbolo em uma cor, para fundo escuro e claro, ícone e as versões com o nome. O nome foi desenhado a partir da [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) (SIL Open Font License), convertida em contornos.
+Pauta é o nome da agenda de uma redação: o que vai ao ar, e quando. O símbolo é um P cujo miolo é um botão de play, e o ponto verde do nome fecha a pauta do dia. No ícone, o play fica no verde de "No ar". Os arquivos estão em [`docs/marca`](docs/marca): símbolo em uma cor, para fundo escuro e claro, ícone e as versões com o nome ("pauta."). O nome foi desenhado a partir da [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) (SIL Open Font License), convertida em contornos.
 
 <br clear="left">
 
@@ -229,7 +229,7 @@ Por não permitir uso comercial, esta licença não é "open source" na definiç
 
 ## English summary
 
-**Approve on your phone. The robot publishes.** A self-hosted approval and scheduling panel for short and long videos (TikTok, Instagram Reels, YouTube Shorts, YouTube), running entirely on a Cloudflare Worker (free plan). A local Python script (`painel.py`) builds the calendar from a `conteudo/` folder and deploys it; on your phone you review, approve or reschedule; an hourly cron publishes or pre-schedules approved posts, directly through each platform's API or through Buffer.
+**Pauta** (Portuguese for an editorial agenda). **Approve on your phone. The robot publishes.** A self-hosted approval and scheduling panel for short and long videos (TikTok, Instagram Reels, YouTube Shorts, YouTube), running entirely on a Cloudflare Worker (free plan). A local Python script (`painel.py`) builds the calendar from a `conteudo/` folder and deploys it; on your phone you review, approve or reschedule; an hourly cron publishes or pre-schedules approved posts, directly through each platform's API or through Buffer.
 
 Setup: create a KV namespace, fill in `worker/wrangler.jsonc`, copy `exemplo/` to the repo root, then run `python3 painel.py deploy`, `python3 painel.py segredos` and `python3 painel.py acesso`. Secrets are sent straight to `wrangler secret bulk` and never stored in the repo. The UI is in Brazilian Portuguese.
 

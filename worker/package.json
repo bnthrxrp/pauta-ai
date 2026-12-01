@@ -1,7 +1,7 @@
 {
-  "name": "painel-agendamento",
+  "name": "pauta",
   "version": "1.0.0",
-  "description": "Painel de agendamento e aprovacao de posts em Cloudflare Workers",
+  "description": "Pauta: painel de agendamento e aprovacao de posts em Cloudflare Workers",
   "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "private": true,

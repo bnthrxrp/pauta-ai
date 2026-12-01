@@ -1,4 +1,4 @@
-/* Agenda de postagem: uma grade de programacao. A pagina nunca rola na vertical: cada tela cabe na altura da janela
+/* Pauta: uma grade de programacao. A pagina nunca rola na vertical: cada tela cabe na altura da janela
    e o que nao couber corre na horizontal. Trilho de telas a esquerda, perfis nas linhas, dias nas colunas.
    Uma familia so (Schibsted Grotesk), numeros tabulares. Tema escuro por padrao, claro por escolha (data-tema="claro"). */
 :root {

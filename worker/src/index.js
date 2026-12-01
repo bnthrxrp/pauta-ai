@@ -47,7 +47,7 @@ const html = (s, status = 200, extra = {}) => new Response(s, { status, headers:
 const vai = (para, extra = {}) => new Response(null, { status: 303, headers: { Location: para, ...SEGURO, ...extra } });
 
 function paginaLogin(aviso = '') {
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Entrar</title>${ICONE}
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Entrar · Pauta</title>${ICONE}
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#E3E7ED;color:#131A26;font:16px/1.4 system-ui,sans-serif}
 form{width:min(340px,calc(100vw - 48px));display:grid;gap:14px}h1{font-size:22px;margin:0 0 6px;font-weight:700}label{display:grid;gap:6px;font-size:14px}
 input{font:inherit;padding:12px 14px;border:1.5px solid #9AA5B4;border-radius:8px;background:#fff;color:inherit}input:focus-visible{outline:3px solid #1F5FD1;outline-offset:1px;border-color:#1F5FD1}
@@ -59,7 +59,7 @@ p{margin:0;font-size:14px;color:#A32020;min-height:1.4em}</style></head><body>
 
 function paginaEscolha(st, perfil, contas) {
   const e = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Escolher conta</title>${ICONE}
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Escolher conta · Pauta</title>${ICONE}
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#E3E7ED;color:#131A26;font:16px/1.4 system-ui,sans-serif}
 form{width:min(420px,calc(100vw - 48px));display:grid;gap:12px}h1{font-size:22px;margin:0;font-weight:700}p{margin:0 0 6px;color:#56627A}
 button{font:inherit;font-weight:700;padding:14px;border:1.5px solid #131A26;border-radius:8px;background:#fff;color:#131A26;cursor:pointer;text-align:left}button:hover,button:focus-visible{background:#131A26;color:#fff}

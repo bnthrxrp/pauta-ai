@@ -1,5 +1,5 @@
 'use strict';
-/* Agenda de postagem. Seis telas no hash: semana (grade perfil x dia), mes, fila, contas, numeros e atividade.
+/* Pauta. Seis telas no hash: semana (grade perfil x dia), mes, fila, contas, numeros e atividade.
    O estado mora no servidor; a pagina busca de novo a cada minuto e avisa o que mudou. Tudo em JS puro, sem biblioteca. */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -727,7 +727,7 @@ function desenha(vivo = false) {
   const nj = D.perfis.filter(pf => cicloDe(pf.slug).estado === 'julgar').length, sp = $('#selo-perfis'); sp.hidden = !nj; sp.textContent = nj; sp.title = plural(nj, 'perfil para julgar', 'perfis para julgar');
   const sc = $('#selo-contas'); sc.hidden = !contaErr; sc.textContent = contaErr; sc.title = plural(contaErr, 'conta com erro', 'contas com erro');
   const tit = aba === 'perfis' && perfilAberto ? perfil(perfilAberto).nome : TITULO[aba];
-  $('#titulo').textContent = tit; document.title = `${tit} · Agenda de postagem`;
+  $('#titulo').textContent = tit; document.title = `${tit} · Pauta`;
   if (aba === 'semana') { desenhaResumo(); desenhaFerramentas(); desenhaGrade(); }
   else { $('#frase').textContent = ''; }
   if (aba !== 'semana') { $('#barra-sel').hidden = true; document.body.classList.remove('com-barra'); }
